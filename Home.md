@@ -1,4 +1,4 @@
-# Language Model
+# 0. Language Model
 
 - 문장이 문법상, 문맥상 말이 되는지 여부 판단
   
@@ -107,13 +107,13 @@
 
     SVD; m*n = m*m * m*n * n*n
 
-    <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/ab02d4d2-6c65-496b-b667-6499223baf11/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T100654Z&X-Amz-Expires=86400&X-Amz-Signature=68cae593581cb1fba1c84f3de80dc6d4baca3d8113a6e2b0b615281deb6ed100&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
+    <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/ab02d4d2-6c65-496b-b667-6499223baf11/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T100654Z&X-Amz-Expires=86400&X-Amz-Signature=68cae593581cb1fba1c84f3de80dc6d4baca3d8113a6e2b0b615281deb6ed100&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "400">
 
     ⇒ A를 낮은 차원에서 가장 유사하게 설명(참고로 SVD는 차원 축소할 때 많이 사용됨)
 
     (+)Truncated SVD; m*n = m*t * t*t * t*n
 
-    <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/d62545ae-4c95-45cd-b6fe-a4bb5aa2202e/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T100740Z&X-Amz-Expires=86400&X-Amz-Signature=b4558666f92e4831acfa6506297cbaff4cda615ec5296b67572eb618b233255d&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
+    <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/d62545ae-4c95-45cd-b6fe-a4bb5aa2202e/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T100740Z&X-Amz-Expires=86400&X-Amz-Signature=b4558666f92e4831acfa6506297cbaff4cda615ec5296b67572eb618b233255d&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "400">
 
     ⇒ 데이터↓ ~ 불필요한 정보↓, 계산비용↓
 
@@ -163,11 +163,11 @@ idf; df에 반비례하는 값. idf(d,t) = log(n/(1+df(t))) 특정 문장에만 
 
     - Cosine Similarity: 두 벡터의 스칼라값이 유사하냐 평가
 
-        <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/b57f5d53-9824-462f-8261-70488f083779/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T100813Z&X-Amz-Expires=86400&X-Amz-Signature=52f73b637846c90c2d75d4b983282a77678a5bb475516f95089f3c98b84d5dbb&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
+        <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/b57f5d53-9824-462f-8261-70488f083779/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T100813Z&X-Amz-Expires=86400&X-Amz-Signature=52f73b637846c90c2d75d4b983282a77678a5bb475516f95089f3c98b84d5dbb&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "400">
 
         -1 ~ +1 범위. -1:완전 반대(180도 차이), 0:상관X(90도 차이), +1:완전 일치(겹침)
 
-        <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/a32bb1e6-b612-4b7a-9775-c302e1fee810/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101009Z&X-Amz-Expires=86400&X-Amz-Signature=49dd90858b01151cf19502a047ac064a0536f7d20c25e72ffdcdecbdc3e83cc9&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
+        <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/a32bb1e6-b612-4b7a-9775-c302e1fee810/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101009Z&X-Amz-Expires=86400&X-Amz-Signature=49dd90858b01151cf19502a047ac064a0536f7d20c25e72ffdcdecbdc3e83cc9&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "600">
 
     - Euclidean Distance: 특정 좌표 기준으로 주변 점들과의 거리 정도에 따라 유사도 판단
 
@@ -187,11 +187,11 @@ idf; df에 반비례하는 값. idf(d,t) = log(n/(1+df(t))) 특정 문장에만 
 
     - Jaccard Similarity: 각 문서의 word set이 겹치는 정도에 따라 유사도 판단
 
-       <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/5fb110e5-f926-4c94-8ea7-18234db3c201/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101053Z&X-Amz-Expires=86400&X-Amz-Signature=de753e76885b5af6cff2206613e15476525febba079870b4763c36f35a18d2a4&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
+       <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/5fb110e5-f926-4c94-8ea7-18234db3c201/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101053Z&X-Amz-Expires=86400&X-Amz-Signature=de753e76885b5af6cff2206613e15476525febba079870b4763c36f35a18d2a4&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "300">
 
         겹치는 정도 큼 = 유사도 높음, 겹치는 정도 작음 = 유사도 낮음
 
-        <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/26f4c925-9d9e-480d-a9d9-0f4299eeb7c3/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101137Z&X-Amz-Expires=86400&X-Amz-Signature=6aa5f0dc945ada3ec64f9a3fd87cbdb7244f3ec74e25da0b0db1d1cf88f95f89&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
+        <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/26f4c925-9d9e-480d-a9d9-0f4299eeb7c3/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101137Z&X-Amz-Expires=86400&X-Amz-Signature=6aa5f0dc945ada3ec64f9a3fd87cbdb7244f3ec74e25da0b0db1d1cf88f95f89&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "400">
 
     https://joonable.tistory.com/16
 
@@ -216,27 +216,29 @@ idf; df에 반비례하는 값. idf(d,t) = log(n/(1+df(t))) 특정 문장에만 
     - 기계번역 결과 및 사람이 번역한 결과 사이 유사도 비교
     - 측정 기준 = n-gram
     - process:
-        1. 단어 개수로 precision 측정(Ca: 기계 번역, Ref: 사람 번역)
+        i. 단어 개수로 precision 측정(Ca: 기계 번역, Ref: 사람 번역)
 
             <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/71b110fb-7f1c-42e8-9639-254aecba91b4/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101250Z&X-Amz-Expires=86400&X-Amz-Signature=e1507b25837a8dd890f8b092e43019aec52fce5906c89ab2972c792766476a14&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
 
             *(참고) Confusion Matrix
 
-            <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/1ec5f11d-2aca-4f21-ba33-f645d4ea4645/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101321Z&X-Amz-Expires=86400&X-Amz-Signature=8bddbac3695921094e4ad184c0bf0342ca835e138a362da57541590db26514ed&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
+            <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/1ec5f11d-2aca-4f21-ba33-f645d4ea4645/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101321Z&X-Amz-Expires=86400&X-Amz-Signature=8bddbac3695921094e4ad184c0bf0342ca835e138a362da57541590db26514ed&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "400"></img>
 
-            <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/6ddf0aea-e7b0-43f8-babe-ae9aa27de1cd/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101351Z&X-Amz-Expires=86400&X-Amz-Signature=0d9cc203c58f16366cc8f91236a45b8b88a4977006a73a762798f60b7dfe564f&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
+
+
+            <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/6ddf0aea-e7b0-43f8-babe-ae9aa27de1cd/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101351Z&X-Amz-Expires=86400&X-Amz-Signature=0d9cc203c58f16366cc8f91236a45b8b88a4977006a73a762798f60b7dfe564f&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "300">
 
             ⇒ 정밀도 = 정답률
 
-            <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/1ea47d86-44ea-49cc-89ea-d6eaaa1a5db3/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101435Z&X-Amz-Expires=86400&X-Amz-Signature=d990b67a3958c97ba7318e6de160bdb5941d7e794a386cff729405403cc4d43a&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
+            <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/1ea47d86-44ea-49cc-89ea-d6eaaa1a5db3/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101435Z&X-Amz-Expires=86400&X-Amz-Signature=d990b67a3958c97ba7318e6de160bdb5941d7e794a386cff729405403cc4d43a&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "300">
 
             ⇒ 재현률 = 민감도 = hit rate
 
-        2. 중복단어 보정
+        ii. 중복단어 보정
 
-            <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/ca4e7ff6-e5c9-4c41-8610-424dd09242d2/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101515Z&X-Amz-Expires=86400&X-Amz-Signature=0de5b94c61c764ce4d943e401c21eb234c9a9239194a19e4e735749176e3e13b&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = ="800">
+            <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/ca4e7ff6-e5c9-4c41-8610-424dd09242d2/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101515Z&X-Amz-Expires=86400&X-Amz-Signature=0de5b94c61c764ce4d943e401c21eb234c9a9239194a19e4e735749176e3e13b&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
 
-        3. 순서를 고려한 n-gram으로 확장
+        iii. 순서를 고려한 n-gram으로 확장
 
             <img src = "https://s3.us-west-2.amazonaws.com/secure.notion-static.com/9baaf5b1-3140-413e-ba71-8643299ebf2d/Untitled.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAT73L2G45O3KS52Y5%2F20210322%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20210322T101600Z&X-Amz-Expires=86400&X-Amz-Signature=f49433fb1370fb120e67c4de0992f961cde1b70aa28d8d405485694af44f2f82&X-Amz-SignedHeaders=host&response-content-disposition=filename%20%3D%22Untitled.png%22" width = "800">
 
